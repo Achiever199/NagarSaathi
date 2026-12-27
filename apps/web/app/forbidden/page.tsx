@@ -1,0 +1,1 @@
+export default function ForbiddenPage() { return <main className="p-12 text-center"><h1 className="text-3xl font-bold">Access denied</h1><p className="mt-3 text-slate-600">Your active community role does not allow this action.</p></main>; }

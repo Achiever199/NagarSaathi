@@ -1,0 +1,4 @@
+'use client';
+import { useEffect, useState } from 'react';
+type State = 'loading' | 'connected' | 'error';
+export function ConnectionStatus() { const [state, setState] = useState<State>('loading'); const check = () => { setState('loading'); fetch('/api/v1/health/ready').then((r) => { if (!r.ok) throw new Error(); setState('connected'); }).catch(() => setState('error')); }; useEffect(() => { check(); }, []); return <div className="rounded-2xl border border-sage bg-white p-8 shadow-soft"><p className="text-sm font-bold uppercase tracking-wide text-muted">Platform status</p>{state === 'loading' && <p className="mt-4 text-muted" role="status">Connecting to NagarSathi…</p>}{state === 'connected' && <p className="mt-4 text-green" role="status">API and database are ready.</p>}{state === 'error' && <div><p className="mt-4 text-danger" role="alert">The backend is unavailable.</p><button className="btn-primary mt-4" onClick={check}>Try again</button></div>}</div>; }

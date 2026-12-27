@@ -1,0 +1,3 @@
+'use client';
+import { AppShell, useAccount } from '../../components/app-shell'; import { IssueList } from '../../components/issue-list';
+export default function MyReportsPage() { const { memberships } = useAccount(); const membership = memberships[0]; return <AppShell active="/my-reports" title="My reports"><div className="mb-7"><p className="eyebrow">Private view</p><h2 className="mt-2 text-3xl font-black">Your reports, in one place.</h2><p className="mt-2 text-slate-500">Follow progress and respond when a report needs your confirmation.</p></div>{membership && <IssueList communityId={membership.communityId} mine />}</AppShell>; }

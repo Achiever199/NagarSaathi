@@ -1,0 +1,4 @@
+export class ApiError extends Error { constructor(public status: number, message: string, public code?: string) { super(message); } }
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> { const headers = new Headers(init.headers); if (init.body && !(init.body instanceof FormData)) headers.set('content-type', 'application/json'); const response = await fetch(`/api/v1${path}`, { ...init, headers, credentials: 'include' }); const body = await response.json().catch(() => null); if (!response.ok) throw new ApiError(response.status, body?.error?.message || 'Something went wrong. Please try again.', body?.error?.code); return body as T; }
+export type Membership = { id: string; communityId: string; role: 'MEMBER' | 'STAFF' | 'ADMIN'; status: string; community?: { name: string; code?: string; zones?: any[]; categories?: any[] } };
+export type Me = { id: string; name: string; email: string };

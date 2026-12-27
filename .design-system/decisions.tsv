@@ -1,0 +1,3 @@
+date\tdecision\treason
+2026-12-23\tUse forest/ivory/sage/terracotta as NagarSathi semantic palette\tUser-provided product direction and existing redesign foundation
+2026-12-23\tUse system font fallbacks for Manrope/Lora\tAvoid runtime network dependency in the application

@@ -1,0 +1,2 @@
+import type { Config } from 'tailwindcss';
+export default { content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'], theme: { extend: { colors: { brand: '#153C35', green: '#28685A', ivory: '#F6F4ED', sage: '#D9E7DF', ink: '#25312F', muted: '#5F6B65', terra: '#B75639', danger: '#B34A37', mist: '#EDF3EF' }, boxShadow: { soft: '0 18px 45px rgba(21, 60, 53, 0.08)' }, fontFamily: { sans: ['Manrope', 'Avenir Next', 'Segoe UI', 'sans-serif'], editorial: ['Lora', 'Georgia', 'serif'] } } }, plugins: [] } satisfies Config;

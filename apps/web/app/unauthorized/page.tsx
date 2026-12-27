@@ -1,0 +1,1 @@
+export default function UnauthorizedPage() { return <main className="p-12 text-center"><h1 className="text-3xl font-bold">Sign in required</h1><p className="mt-3 text-slate-600">Please sign in to access this page.</p></main>; }

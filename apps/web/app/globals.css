@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #25312F;
+  background: #F6F4ED;
+  --ns-forest: #153C35;
+  --ns-green: #28685A;
+  --ns-ivory: #F6F4ED;
+  --ns-sage: #D9E7DF;
+  --ns-text: #25312F;
+  --ns-muted: #5F6B65;
+  --ns-terra: #B75639;
+  --ns-white: #FFFFFF;
+  --ns-border: #D9E1DC;
+  --ns-shadow: 0 18px 45px rgba(21, 60, 53, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ns-ivory);
+  color: var(--ns-text);
+  font-family: Manrope, "Avenir Next", "Segoe UI", sans-serif;
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  overflow-wrap: anywhere;
+}
+.text-slate-500 { color: #53605A !important; }
+.text-slate-400 { color: #5F6B65 !important; }
+button, input, textarea, select { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid rgba(217, 119, 87, .55); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@layer components {
+  .field { @apply mt-1 min-h-11 min-w-0 w-full rounded-xl border bg-white px-3 py-2.5 text-sm outline-none transition; border-color: var(--ns-border); }
+  .field::placeholder { color: var(--ns-muted); opacity: .72; }
+  .field:focus { border-color: var(--ns-green); box-shadow: 0 0 0 4px rgba(40, 104, 90, .14); }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50; background: var(--ns-forest); }
+  .btn-primary:hover { background: var(--ns-green); }
+  .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-white px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50; border-color: var(--ns-border); color: var(--ns-forest); }
+  .btn-secondary:hover { border-color: var(--ns-green); background: var(--ns-sage); }
+  .card { @apply min-w-0 rounded-2xl border bg-white; border-color: var(--ns-border); box-shadow: var(--ns-shadow); }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em]; color: var(--ns-green); }
+  .editorial { font-family: Lora, Georgia, serif; }
+}
