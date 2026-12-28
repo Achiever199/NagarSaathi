@@ -86,7 +86,16 @@ router.post('/reset', async (req, res, next) => {
 });
 
 router.get('/me', requireAuth, async (req, res) => res.json({ data: { user: publicUser(req.auth!.user) } }));
-router.get('/me/memberships', requireAuth, async (req, res, next) => { try { const memberships = await Membership.find({ userId: req.auth!.user._id, status: { $ne: 'REMOVED' } }).lean(); const communities = await Community.find({ _id: { $in: memberships.map((item) => item.communityId) } }).lean(); const byId = new Map(communities.map((community) => [String(community._id), community])); return res.json({ data: memberships.map((membership) => publicMembership(membership, byId.get(String(membership.communityId)))) }); } catch (error) { return next(error); } });
+// Demo setups only: when DEFAULT_COMMUNITY_CODE is set, an account that has never had a membership joins that community as a MEMBER.
+async function joinDefaultCommunity(userId: Types.ObjectId) {
+  const code = process.env.DEFAULT_COMMUNITY_CODE;
+  if (!code || (await Membership.exists({ userId }))) return;
+  const community = await Community.findOne({ code });
+  if (!community) return;
+  await Membership.updateOne({ communityId: community._id, userId }, { $setOnInsert: { role: 'MEMBER', status: 'ACTIVE' } }, { upsert: true });
+}
+
+router.get('/me/memberships', requireAuth, async (req, res, next) => { try { await joinDefaultCommunity(req.auth!.user._id); const memberships = await Membership.find({ userId: req.auth!.user._id, status: { $ne: 'REMOVED' } }).lean(); const communities = await Community.find({ _id: { $in: memberships.map((item) => item.communityId) } }).lean(); const byId = new Map(communities.map((community) => [String(community._id), community])); return res.json({ data: memberships.map((membership) => publicMembership(membership, byId.get(String(membership.communityId)))) }); } catch (error) { return next(error); } });
 
 const inviteSchema = z.object({ type: z.enum(['EMAIL', 'CODE']), email: z.string().email().max(254).optional(), maxUses: z.number().int().min(1).max(1000).optional() }).strict();
 router.post('/communities/:communityId/invites', requireCommunityRole('ADMIN'), async (req, res, next) => {

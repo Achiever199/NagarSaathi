@@ -49,3 +49,7 @@ a { color: inherit; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em]; color: var(--ns-green); }
   .editorial { font-family: Lora, Georgia, serif; }
 }
+
+:root { --c-brand: 21 60 53; --c-ivory: 246 244 237; --c-sage: 217 231 223; }
+.role-STAFF { --c-brand: 154 72 12; --c-ivory: 255 247 237; --c-sage: 254 230 200; }
+.role-ADMIN { --c-brand: 49 46 129; --c-ivory: 241 245 249; --c-sage: 224 231 255; }

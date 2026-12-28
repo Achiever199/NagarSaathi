@@ -41,6 +41,9 @@ services:
     environment:
       NODE_ENV: development
       API_PORT: 4000
+      STRICT_ROLES: "true"
+      REQUIRE_COMPLETION_PROOF: "true"
+      DEFAULT_COMMUNITY_CODE: ${DEFAULT_COMMUNITY_CODE:-DEMO}
       MONGODB_URI: "mongodb://mongo:27017/nagarsathi?replicaSet=rs0"
       EMAIL_ADAPTER: ${EMAIL_ADAPTER:-mailpit}
       MAILPIT_API_URL: "http://mailpit:8025/api/v1/send"

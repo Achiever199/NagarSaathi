@@ -9,6 +9,7 @@ import issueRoutes from './issues/routes';
 import adminRoutes from './admin/routes';
 import { loadConfig } from './config';
 import locationRoutes from './location';
+import extraRoutes from './extras';
 
 export const app: Application = express();
 app.disable('x-powered-by');
@@ -41,6 +42,7 @@ app.use('/api/v1/location/details', rateLimit(30, 60_000, 'location-details'));
 app.use('/api/v1', locationRoutes);
 app.use('/api/v1', issueRoutes);
 app.use('/api/v1', adminRoutes);
+app.use('/api/v1', extraRoutes);
 app.get('/api/v1/me', (req, res) => {
   if (!req.auth) return res.status(401).json({ error: { code: 'UNAUTHENTICATED', message: 'Sign in is required.', requestId: req.id } });
   return res.json({ data: { user: { id: String(req.auth.user._id), name: req.auth.user.name, email: req.auth.user.email } } });

@@ -15,7 +15,9 @@ export const transitionSchema = z.object({
   note: z.string().trim().max(1000).optional(),
   afterMediaId: z.string().optional(),
   noPhotoReason: z.enum(noPhotoReasons).optional(),
-  selfVerified: z.boolean().optional()
+  selfVerified: z.boolean().optional(),
+  proofLocation: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), accuracy: z.number().min(0).optional() }).strict().optional(),
+  photoSource: z.enum(['CAMERA', 'UPLOAD']).optional()
 }).strict();
 export type TransitionInput = z.infer<typeof transitionSchema>;
 
@@ -57,8 +59,10 @@ export async function performTransition(args: { communityId: string; issueId: st
     if (!isAdmin && !(actorRole === 'STAFF' && isAssignee)) throw new WorkflowError('FORBIDDEN', 'Only the assigned staff member or an administrator can start work.');
   } else if (input.action === 'submit') {
     if (!isAdmin && !(actorRole === 'STAFF' && isAssignee)) throw new WorkflowError('FORBIDDEN', 'Only the assigned staff member or an administrator can submit work.');
+    if (process.env.STRICT_ROLES === 'true' && actorRole !== 'STAFF') throw new WorkflowError('FORBIDDEN', 'Only the assigned staff member can submit work.');
     requireNote(input, 'Completion requires a resolution note of at least 10 characters.');
     if ((input.afterMediaId && input.noPhotoReason) || (!input.afterMediaId && !input.noPhotoReason)) throw new WorkflowError('RULE_VIOLATION', 'Completion requires an AFTER image or an approved no-photo reason.');
+    if (process.env.REQUIRE_COMPLETION_PROOF === 'true' && (!input.afterMediaId || !input.proofLocation || !input.photoSource)) throw new WorkflowError('RULE_VIOLATION', 'Completion requires an after photo and your current location.');
     if (input.afterMediaId) {
       if (!validId(input.afterMediaId)) throw new WorkflowError('RULE_VIOLATION', 'AFTER image is invalid.');
       const media = await Media.findOne({ _id: input.afterMediaId, communityId, uploaderId: actorId, kind: 'AFTER', issueId: { $exists: false } }).session(session); if (!media) throw new WorkflowError('RULE_VIOLATION', 'AFTER image is not owned by the submitter or is already attached.');
@@ -82,7 +86,7 @@ export async function performTransition(args: { communityId: string; issueId: st
   if (input.action === 'accept') { set.priority = input.priority; set.dueAt = dueDate(input.priority!, now); }
   if (input.action === 'set_priority') { set.priority = input.priority; if (['ACCEPTED', 'ASSIGNED', 'IN_PROGRESS'].includes(issue.status)) set.dueAt = dueDate(input.priority!, now); }
   if (input.action === 'assign') { set.assigneeId = new Types.ObjectId(input.assigneeId!); if (input.priority) { set.priority = input.priority; set.dueAt = dueDate(input.priority, now); } }
-  if (input.action === 'submit') { set.resolution = { note: input.note, afterMediaId: input.afterMediaId ? new Types.ObjectId(input.afterMediaId) : undefined, noPhotoReason: input.noPhotoReason, submittedBy: actorId, selfVerified: false }; }
+  if (input.action === 'submit') { set.resolution = { note: input.note, afterMediaId: input.afterMediaId ? new Types.ObjectId(input.afterMediaId) : undefined, noPhotoReason: input.noPhotoReason, submittedBy: actorId, selfVerified: false, proofLocation: input.proofLocation, photoSource: input.photoSource }; }
   if (input.action === 'verify') { set.resolvedAt = now; set['resolution.verifiedBy'] = actorId; set['resolution.selfVerified'] = Boolean(input.selfVerified); }
   if (input.action === 'confirm') set.reporterConfirmedAt = now;
   if (input.action === 'cancel') set.cancel = { reasonCode: input.reasonCode, canonicalId: input.canonicalId ? new Types.ObjectId(input.canonicalId) : undefined };

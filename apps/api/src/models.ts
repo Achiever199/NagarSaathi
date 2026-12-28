@@ -80,7 +80,7 @@ export const Issue = model('Issue', new Schema({
   assigneeId: { type: Schema.Types.ObjectId, ref: 'User' },
   confirmedBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
   dueAt: { type: Date, index: true },
-  resolution: { note: { type: String, minlength: 10, maxlength: 1000 }, afterMediaId: { type: Schema.Types.ObjectId, ref: 'Media' }, noPhotoReason: { type: String, enum: ['EQUIPMENT_UNAVAILABLE', 'SAFETY_RISK', 'NOT_APPLICABLE', 'OTHER'] }, submittedBy: { type: Schema.Types.ObjectId, ref: 'User' }, verifiedBy: { type: Schema.Types.ObjectId, ref: 'User' }, selfVerified: { type: Boolean, default: false } },
+  resolution: { note: { type: String, minlength: 10, maxlength: 1000 }, afterMediaId: { type: Schema.Types.ObjectId, ref: 'Media' }, noPhotoReason: { type: String, enum: ['EQUIPMENT_UNAVAILABLE', 'SAFETY_RISK', 'NOT_APPLICABLE', 'OTHER'] }, submittedBy: { type: Schema.Types.ObjectId, ref: 'User' }, verifiedBy: { type: Schema.Types.ObjectId, ref: 'User' }, selfVerified: { type: Boolean, default: false }, proofLocation: { lat: Number, lng: Number, accuracy: Number }, photoSource: { type: String, enum: ['CAMERA', 'UPLOAD'] } },
   resolvedAt: { type: Date },
   reporterConfirmedAt: { type: Date },
   cancel: { reasonCode: { type: String, enum: ['OUT_OF_SCOPE', 'NOT_ENOUGH_INFO', 'DUPLICATE', 'ABUSIVE', 'WITHDRAWN'] }, canonicalId: { type: Schema.Types.ObjectId, ref: 'Issue' } },
